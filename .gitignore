@@ -1,0 +1,14 @@
+# Godot
+.godot/
+*.import
+export_presets.cfg
+
+# OS / editor cruft
+.DS_Store
+*~
+
+# Dev-only artifacts (never ship in the plugin)
+addons/DreamAiri/data_set/
+addons/DreamAiri/rag/
+addons/DreamAiri/export_dreamairi.py
+addons/DreamAiri/project_plan.md

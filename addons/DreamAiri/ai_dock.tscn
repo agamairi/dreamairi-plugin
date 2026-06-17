@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://88i5u6ywkuy0"]
+
+[ext_resource type="Script" uid="uid://cfl5iw6j5qlr5" path="res://addons/DreamAiri/ai_dock.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://bi2tsyrnippcu" path="res://addons/DreamAiri/fonts/PixelifySans-VariableFont_wght.ttf" id="2_2aev0"]
+[ext_resource type="Texture2D" uid="uid://bs40k4p356t3a" path="res://addons/DreamAiri/assets/settings_icon.png" id="3_vu3sv"]
+[ext_resource type="Texture2D" uid="uid://d4lnehy6pi12n" path="res://addons/DreamAiri/assets/history_icon.png" id="4_xyp2d"]
+
+[node name="GodotAI" type="VBoxContainer"]
+custom_minimum_size = Vector2(420, 300)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 0
+script = ExtResource("1")
+
+[node name="Header" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Header"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_2aev0")
+theme_override_font_sizes/font_size = 42
+text = "DreamAiri"
+
+[node name="HFlex" type="Control" parent="Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SettingsButton" type="Button" parent="Header"]
+layout_mode = 2
+tooltip_text = "Open Settings"
+icon = ExtResource("3_vu3sv")
+
+[node name="ResetButton" type="Button" parent="Header"]
+layout_mode = 2
+tooltip_text = "Start a new chat session"
+text = "New Chat"
+
+[node name="HistoryButton" type="Button" parent="Header"]
+layout_mode = 2
+tooltip_text = "View this session's history"
+icon = ExtResource("4_xyp2d")
+
+[node name="HeaderSeparator" type="HSeparator" parent="."]
+visible = false
+layout_mode = 2
+
+[node name="OutputSeparator" type="HSeparator" parent="."]
+visible = false
+layout_mode = 2
+
+[node name="ChatScroll" type="ScrollContainer" parent="."]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ChatList" type="VBoxContainer" parent="ChatScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Prompt" type="TextEdit" parent="."]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+size_flags_vertical = 0
+placeholder_text = "Ask DreamAiri anything!"
+wrap_mode = 2
+scroll_fit_content_height = true
+caret_blink = true
+
+[node name="HintLabel" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text_overrun_behavior = 3
+
+[node name="RowButtons" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ExecutionMode" type="OptionButton" parent="RowButtons"]
+layout_mode = 2
+tooltip_text = "Choose request mode: Planning or Fast"
+
+[node name="Spacer" type="Control" parent="RowButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UndoAI" type="Button" parent="RowButtons"]
+layout_mode = 2
+tooltip_text = "Undo the last DreamAiri batch (if supported)"
+text = "Undo"
+
+[node name="Send" type="Button" parent="RowButtons"]
+layout_mode = 2
+tooltip_text = "Send message (Ctrl+Enter)"
+text = "Send ➤"
